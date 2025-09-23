@@ -1,9 +1,10 @@
 const Router = require("express");
 const router = Router();
-const validateToken = require('../middlewares/validateToken');
-const { sendemergencyCntrl,getAllEmergencies,getSinglEmergency,emergencyUpdate } = require("../controllers/emergencyCntrl");
+const { sendEmergencyCtrl, getAllEmergencies, getSingleEmergency, emergencyUpdate } = require("../controllers/emergencyCntrl");
 
-router.route("/emergencyPressed").post(sendemergencyCntrl);
-router.route('/').get(getAllEmergencies)
-router.route('/:id').get(getSinglEmergency).patch(emergencyUpdate)
+// Routes
+router.route("/emergencyPressed").post(sendEmergencyCtrl);
+router.route("/").get(getAllEmergencies);
+router.route("/:id").get(getSingleEmergency).patch(emergencyUpdate);
+
 module.exports = router;

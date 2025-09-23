@@ -16,34 +16,22 @@ const {
 const validateToken = require('../middlewares/validateToken');
 
 // ------------------------
-// Test / root GET route
-// ------------------------
-router.get('/', async (req, res) => {
-  try {
-    const users = await User.find();
-    res.status(200).json(users); // return all users
-  } catch (err) {
-    res.status(500).json({ message: "Server error" });
-  }
-});
-
-// ------------------------
-// User authentication routes
+// Public routes
 // ------------------------
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.get('/emailverify/:tokenId', verifyemail);
 
 // ------------------------
-// Protected routes (require token)
+// Protected routes
 // ------------------------
 router.get('/get_user_info', validateToken, userInfo);
 router.put('/update', validateToken, profileUpdate);
 
 // ------------------------
-// Get selected incidents and emergencies
+// Fetch incidents and emergencies
 // ------------------------
-router.get('/getselected', async (req, res) => {
+router.get('/getselected', validateToken, async (req, res) => {  // protected
   try {
     const incidentsData = [];
     const emergencyData = [];
@@ -58,7 +46,7 @@ router.get('/getselected', async (req, res) => {
           pincode: incident.pincodeOfIncident,
           report: incident.report,
           isSeen: incident.isSeen,
-          image: incident.meidaSt || "empty",
+          image: incident.mediaSt || "empty", // fixed typo
           createdAt: incident.createdAt,
           updatedAt: incident.updatedAt
         });

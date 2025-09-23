@@ -1,32 +1,40 @@
-const { constants } = require('../constants')
+const { constants } = require('../constants');
+
 const errorHandler = (err, req, res, next) => {
-    const statusCode = res.statusCode ? res.statusCode : 500;
-    switch (statusCode) {
-        case constants.VALIDATION_ERROR:
-            res.json({ title: "Validation error", message: err.message, stackTrace: err.stack });
-            break;
+  const statusCode = res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
 
-        case constants.NOT_FOUND:
-            res.json({ title: "Not Found", message: err.message, stackTrace: err.stack });
-            break;
+  const response = {
+    title: "Server Error",
+    message: err.message,
+  };
 
-        case constants.UNAUTHORIZED:
-            res.json({ title: "unauthorized error", message: err.message, stackTrace: err.stack });
-            break;
+  // Include stack trace only in development
+  if (process.env.NODE_ENV === 'development') {
+    response.stackTrace = err.stack;
+  }
 
-        case constants.FORBIDDEN:
-            res.json({ title: "forbidden error", message: err.message, stackTrace: err.stack });
-            break;
+  switch (statusCode) {
+    case constants.VALIDATION_ERROR:
+      response.title = "Validation Error";
+      break;
+    case constants.NOT_FOUND:
+      response.title = "Not Found";
+      break;
+    case constants.UNAUTHORIZED:
+      response.title = "Unauthorized Error";
+      break;
+    case constants.FORBIDDEN:
+      response.title = "Forbidden Error";
+      break;
+    case constants.SERVER:
+      response.title = "Server Error";
+      break;
+    default:
+      response.title = "Server Error";
+      break;
+  }
 
-        case constants.SERVER:
-            res.json({ title: "server error", message: err.message, stackTrace: err.stack });
-            break;
-
-        default:
-            res.json({ title: "server error", message: err.message, stackTrace: err.stack });
-            break;
-    }
-
-}
+  res.status(statusCode).json(response);
+};
 
 module.exports = errorHandler;

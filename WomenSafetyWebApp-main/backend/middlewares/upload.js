@@ -1,30 +1,34 @@
 const path = require('path');
 const multer = require('multer');
-var storage = multer.diskStorage({
-    destination: function (req,file, cb) {
-        cb(null, 'uploads/');
-    },
-    filename: function(req,file, cb){
-        let ext = path.extname(file.originalname);
-        cb(null, Date.now() + ext)
-    }
+
+// Storage config
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'uploads/');
+  },
+  filename: function (req, file, cb) {
+    const ext = path.extname(file.originalname);
+    cb(null, Date.now() + ext);
+  },
 });
 
-var upload = multer({
-    storage: storage,
-    // fileFilter: function(req,file, cb){
-    //     if(file.mimetype == "image/png" || file.mimetype == " image/jpg" ||
-    //        file.mimetype == "image/jpeg"
-    //       ){
-    //         cb(null,true);
-    //        }else{
-    //             res.status(403);
-    //             throw new Error("Only pdf,docx,zip,ppt,pptx,docx formats are allowed");
-    //        }
-    // },
-    limits: {
-        fileSize: 1024 * 1024 * 40
-    }
+// File filter to allow only specific types
+const fileFilter = (req, file, cb) => {
+  const allowedTypes = ["image/png", "image/jpg", "image/jpeg", "application/pdf"];
+  if (allowedTypes.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    cb(new Error("Only PNG, JPG, JPEG, and PDF files are allowed"), false);
+  }
+};
+
+// Upload middleware
+const upload = multer({
+  storage: storage,
+  fileFilter: fileFilter,
+  limits: {
+    fileSize: 1024 * 1024 * 40, // 40MB
+  },
 });
 
-module.exports = upload
+module.exports = upload;

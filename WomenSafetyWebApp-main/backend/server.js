@@ -9,7 +9,7 @@ const chatRoutes = require('./routes/chatRoutes');
 require("dotenv").config(); // load .env variables
 
 const app = express();
-const port = process.env.PORT || 8001;
+const port = process.env.PORT || " 5000s";
 
 // Middleware
 app.use(express.json());

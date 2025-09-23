@@ -3,102 +3,127 @@ import Sidebar from "../Components/Dash/Sidebar";
 
 const ChatScreen = () => {
   return (
-    <div className="d-flex ">
+    <div className="d-flex">
       <Sidebar />
 
-      {/* <div className="border mx-5 mt-2 ">
-        <p className="text-end">
-          {" "}
-          <i class="fa-solid fa-square-xmark fa-xl"></i>{" "}
-        </p>
-        <div class="card mt-3 mx-3 ">
-          <div class="card-body">
-            <h5 class="card-title">
-              Victim name and for victim it will display emergency service
+      {/* Chat container */}
+      <div className="flex-grow-1 mx-3 mt-2">
+        {/* Close button */}
+        <div className="text-end">
+          <i className="fa-solid fa-square-xmark fa-xl"></i>
+        </div>
+
+        {/* Example chat cards */}
+        <div className="card mt-3">
+          <div className="card-body">
+            <h5 className="card-title">
+              Victim name (shows emergency service for victim)
             </h5>
           </div>
         </div>
 
-        <div class="card mt-3 mx-3">
-          <div class="card-body">
-            <blockquote class="blockquote mb-0">
+        <div className="card mt-3">
+          <div className="card-body">
+            <blockquote className="blockquote mb-0">
               <p>Help me help!</p>
-              <footer class="blockquote-footer">
-                <cite title="Source Title">victim name</cite>
+              <footer className="blockquote-footer">
+                <cite title="Source Title">Victim Name</cite>
               </footer>
             </blockquote>
           </div>
         </div>
 
-        <div class="card mt-3 mx-3">
-          <div class="card-body">
-            <blockquote class="blockquote mb-0">
+        <div className="card mt-3">
+          <div className="card-body">
+            <blockquote className="blockquote mb-0">
               <p>Help is on the way</p>
-              <footer class="blockquote-footer">
-                <cite title="Source Title">emergency service</cite>
+              <footer className="blockquote-footer">
+                <cite title="Source Title">Emergency Service</cite>
               </footer>
             </blockquote>
           </div>
         </div>
 
-        
-
-
+        {/* Chat input */}
+        <div className="d-flex flex-column mt-4">
+          <textarea
+            className="form-control mb-2"
+            rows={3}
+            placeholder="Type your message..."
+          />
+          <button type="button" className="btn btn-primary align-self-end">
+            Send Message
+          </button>
+        </div>
       </div>
 
-      <div className="d-flex mt-5 h-50">
-            <div className="">
-            <textarea />
-
-            <p>Send btn</p>
+      {/* Mobile/centered chat card */}
+      <div className="row d-flex w-100 mt-5 justify-content-center">
+        <div className="col-md-8 col-lg-6 col-xl-4">
+          <div
+            className="card"
+            id="chat1"
+            style={{ borderRadius: 15 }}
+          >
+            <div
+              className="card-header d-flex justify-content-between align-items-center p-3 bg-info text-white border-bottom-0"
+              style={{ borderTopLeftRadius: 15, borderTopRightRadius: 15 }}
+            >
+              <i className="fas fa-angle-left" />
+              <p className="mb-0 fw-bold">Live Chat</p>
+              <i className="fas fa-times" />
             </div>
-        </div> */}
 
+            <div className="card-body">
+              {/* Message from victim */}
+              <div className="d-flex flex-row justify-content-start mb-3">
+                <div
+                  className="p-3 ms-3"
+                  style={{
+                    borderRadius: 15,
+                    backgroundColor: "rgba(57, 192, 237, 0.2)",
+                  }}
+                >
+                  <p className="small mb-0">Help, I’m in danger</p>
+                  <p className="small">Sent by victim</p>
+                </div>
+              </div>
 
-<div className="row d-flex w-100 mt-5 justify-content-center">
-  <div className="col-md-8 col-lg-6 col-xl-4">
-    <div className="card" id="chat1" style={{borderRadius: 15}}>
-      <div className="card-header d-flex justify-content-between align-items-center p-3 bg-info text-white border-bottom-0" style={{borderTopLeftRadius: 15, borderTopRightRadius: 15}}>
-        <i className="fas fa-angle-left" />
-        <p className="mb-0 fw-bold">Live chat</p>
-        <i className="fas fa-times" />
-      </div>
-      <div className="card-body">
-        <div className="d-flex flex-row justify-content-start mb-4">
-          <div className="p-3 ms-3" style={{borderRadius: 15, backgroundColor: 'rgba(57, 192, 237,.2)'}}>
-            <p className="small mb-0">Help i m in danger</p>
-            <p className="small  ">Sent by victim</p>
+              {/* Message from emergency service */}
+              <div className="d-flex flex-row justify-content-start mb-3">
+                <div
+                  className="p-3 ms-3"
+                  style={{
+                    borderRadius: 15,
+                    backgroundColor: "rgba(57, 192, 237, 0.2)",
+                  }}
+                >
+                  <p className="small mb-0">Help, I’m in danger</p>
+                  <p className="small">Sent by emergency service</p>
+                </div>
+              </div>
+
+              {/* Input area */}
+              <div className="form-outline mb-3">
+                <textarea
+                  className="form-control"
+                  id="textAreaExample"
+                  rows={4}
+                  placeholder="Type your message"
+                />
+              </div>
+
+              <div className="text-center">
+                <button type="button" className="btn btn-primary">
+                  Send Message
+                </button>
+              </div>
+            </div>
           </div>
-
         </div>
-
-        
-         <div className="d-flex flex-row justify-content-start mb-4">
-          <div className="p-3 ms-3" style={{borderRadius: 15, backgroundColor: 'rgba(57, 192, 237,.2)'}}>
-            <p className="small mb-0">Help i m in danger</p>
-            <p className="small  "> sent by emergency service</p>
-          </div>
-        </div>
-        
-        
-        <div className="form-outline">
-          <textarea className="form-control" id="textAreaExample" rows={4} defaultValue={""} />
-          <label className="form-label" htmlFor="textAreaExample">Type your message</label>
-        </div>
-        <center>
-        <button type="button" class="btn btn-primary">Send Message</button>
-        </center>
       </div>
-    </div>
-  </div>
-</div>
-
-
-
     </div>
   );
 };
 
 export default ChatScreen;
-
-

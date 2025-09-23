@@ -1,44 +1,52 @@
 const asyncHandler = require('express-async-handler');
 const { User } = require('../models/userModel');
-const {Chat} = require('../models/chatVictimModel')
-const {Emergency} = require('../models/emergencyModel')
+const { Chat } = require('../models/chatVictimModel');
+const { Emergency } = require('../models/emergencyModel');
 
+// Add a chat message
+const addChats = asyncHandler(async (req, res) => {
+  const { senderId, receiverId, text, emergId } = req.body;
 
-const addChats = asyncHandler(async(req,res) => {
+  // Validate required fields
+  if (!senderId || !receiverId || !text || !emergId) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
 
-    const {senderId, receiverId, text, emergId} = req.body;
+  const sender = await User.findById(senderId);
+  const receiver = await User.findById(receiverId);
+  const emerg = await Emergency.findById(emergId);
 
-    const sender = await User.findById(senderId);
-    const emerg = await Emergency.findById(emergId);
-    if(sender){
-        const receiver = await User.findById(receiverId);
-        if(receiver){
-            const newChat = await Chat.create({
-                sender: senderId,
-                receiver: receiverId,
-                textChat: text,
-                emergency: emergId
-            });
-            if(newChat){
-                res.status(201).json({message: "Message sent successfully"});
-            }
-        }
-    }
+  if (!sender) return res.status(404).json({ message: "Sender not found" });
+  if (!receiver) return res.status(404).json({ message: "Receiver not found" });
+  if (!emerg) return res.status(404).json({ message: "Emergency not found" });
 
+  const newChat = await Chat.create({
+    sender: senderId,
+    receiver: receiverId,
+    textChat: text,
+    emergency: emergId,
+  });
+
+  res.status(201).json({
+    message: "Message sent successfully",
+    chat: newChat,
+  });
 });
 
-const getChats = asyncHandler(async(req,res) => {
+// Get all chats for a receiver in an emergency
+const getChats = asyncHandler(async (req, res) => {
+  const { id: receiver, emerg } = req.params;
 
-    const receiver = req.params.id;
-    const emerg = req.params.emerg;
-    const chats = await Chat.find({receiver: receiver, emergency:emerg});
-    if(chats){
-        res.status(200).json(chats)
+  const chats = await Chat.find({ receiver, emergency: emerg })
+    .populate("sender", "name email")  // populate sender details
+    .populate("receiver", "name email") // populate receiver details
+    .sort({ createdAt: 1 }); // sort by oldest first
 
-    }else{
-        res.status(204).json({message: "No content to show"})
-    }
-})
+  if (!chats || chats.length === 0) {
+    return res.status(200).json([]); // return empty array instead of 204 with JSON
+  }
 
+  res.status(200).json(chats);
+});
 
-module.exports = {addChats,getChats}
+module.exports = { addChats, getChats };

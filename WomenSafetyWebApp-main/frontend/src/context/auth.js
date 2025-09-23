@@ -1,33 +1,42 @@
 import axios from "axios";
 import { createContext, useContext, useEffect, useState } from "react";
 
-const AuthContext = createContext()
+const AuthContext = createContext();
 
-const AuthProvider = ({children}) => {
-    const [auth,setAuth] = useState({
-        user:null,
-        token:''
-    })
-    axios.defaults.headers.common['Authorization'] = auth?.token
+const AuthProvider = ({ children }) => {
+  const [auth, setAuth] = useState({
+    user: null,
+    token: ""
+  });
 
-    useEffect(() => {
-        const data = localStorage.getItem('auth')
-        if(data){
-            const parseData = JSON.parse(data)
-            setAuth({
-                ...auth,
-                user:parseData.user,
-                token:parseData.token
-            })
-        }
-    },[])
-    return (
-        <AuthContext.Provider value={[auth,setAuth]}>
-            {children}
-        </AuthContext.Provider>
-    )
-}
+  // Update axios header whenever auth.token changes
+  useEffect(() => {
+    if (auth?.token) {
+      axios.defaults.headers.common["Authorization"] = auth.token;
+    } else {
+      delete axios.defaults.headers.common["Authorization"];
+    }
+  }, [auth?.token]);
 
-const useAuth = () => useContext(AuthContext)
+  // Load auth from localStorage on mount
+  useEffect(() => {
+    const data = localStorage.getItem("auth");
+    if (data) {
+      const parseData = JSON.parse(data);
+      setAuth({
+        user: parseData.user,
+        token: parseData.token
+      });
+    }
+  }, []);
 
-export {useAuth,AuthProvider}
+  return (
+    <AuthContext.Provider value={[auth, setAuth]}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+const useAuth = () => useContext(AuthContext);
+
+export { useAuth, AuthProvider };

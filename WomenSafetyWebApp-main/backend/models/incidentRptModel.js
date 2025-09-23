@@ -5,26 +5,29 @@ const IncidentSchema = mongoose.Schema(
     user: {
       type: mongoose.Types.ObjectId,
       ref: "User",
+      required: true
     },
-    meidaSt: {
+    mediaSt: { // fixed typo
       type: String,
     },
     pincodeOfIncident: {
       type: String,
-
     },
-    report:{
-        type: String,
+    report: {
+      type: String,
+      required: true
     },
-    isSeen:{
-        type: Boolean,
-        default: false
+    isSeen: {
+      type: Boolean,
+      default: false
     },
-    address:{
-      type: String
+    address: {
+      type: String,
+      required: true
     }
-},
-    {timestamps: true}
+  },
+  { timestamps: true }
 );
-const Incident = mongoose.model("Incident",IncidentSchema);
-module.exports = {Incident}
+
+const Incident = mongoose.model("Incident", IncidentSchema);
+module.exports = { Incident };

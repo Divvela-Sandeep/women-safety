@@ -1,131 +1,81 @@
 import React from "react";
-import "../../styles/Sidebar.css";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuth } from "../../context/auth";
-import { RiAdminLine } from 'react-icons/ri'
+import { RiAdminLine } from "react-icons/ri";
+import "../../styles/Sidebar.css";
 
 const Sidebar = () => {
   const [auth, setAuth] = useAuth();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const handleSubmit = () => {
-    setAuth({
-      ...auth,
-      user: null,
-      token: "",
-    });
+  const handleLogout = () => {
+    setAuth({ ...auth, user: null, token: "" });
     localStorage.removeItem("auth");
     toast.success("Logged Out Successfully");
-    navigate('/login')
+    navigate("/login");
   };
 
   return (
-    <div style={{ zIndex: '999' }}>
-      <section className="sde">
-        <div
-          className="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark vh-100"
-          style={{ width: 280 }}
-        >
-          <ul className="mt-3">
-
-            <Link to="/" style={{ textDecoration: "none" }}>
-              <li className="nav-item">
-                <a className="nav-link text-white " aria-current="page">
-                  <RiAdminLine size={25} className="mx-1" /> Admin Dashboard
-                </a>
-              </li>
+    <div style={{ zIndex: 999 }}>
+      {/* Desktop Sidebar */}
+      <aside className="sidebar-desktop d-flex flex-column flex-shrink-0 p-3 text-white bg-dark vh-100" style={{ width: 280 }}>
+        <Link to="/" className="nav-link text-white mb-3 d-flex align-items-center">
+          <RiAdminLine size={25} className="mx-1" /> Admin Dashboard
+        </Link>
+        <ul className="nav nav-pills flex-column mb-auto">
+          <li className="nav-item">
+            <Link to="/" className="nav-link text-white">
+              <i className="fa-solid fa-house mx-2"></i> Home
             </Link>
-          </ul>
-
-          <hr />
-          <ul className="nav nav-pills flex-column mb-auto">
-            <Link to="/" style={{ textDecoration: "none" }}>
-              <li className="nav-item sideBar">
-                <a href="#" className="nav-link text-white " aria-current="page">
-
-                  <i class="fa-solid fa-house mx-2 text-white"></i>
-
-                  Home
-
-                </a>
-              </li>
+          </li>
+          <li className="nav-item">
+            <Link to="/dashboard" className="nav-link text-white">
+              <i className="fa-solid fa-tower-broadcast mx-2"></i> Emergency Alert
             </Link>
-            <li className="sideBar">
-              <Link to="/dashboard" style={{ textDecoration: "none" }}>
-                <a href="#" className="nav-link text-white">
-                  <i class="fa-solid fa-tower-broadcast mx-2 text-white"></i>
-                  Emergency Alert
-                </a>
-              </Link>
-            </li>
-            <li className="sideBar">
-              <Link to="/incident" style={{ textDecoration: "none" }}>
-                <a href="#" className="nav-link text-white">
-                  <i class="fa-regular fa-flag mx-2 text-white"></i>
-
-                  Incident Report
-                </a>
-              </Link>
-            </li>
-            <li className="sideBar">
-              <Link to="/closedreport" style={{ textDecoration: "none" }}>
-                <a href="#" className="nav-link text-white">
-                  <i class="fa-solid fa-folder-closed mx-2 text-white"></i>
-                  Closed Reports
-                </a>
-              </Link>
-            </li>
-
-          </ul>
-          <hr />
-          <div className="dropdown">
-            <div
-              onClick={handleSubmit}
-              to="/login"
-              style={{ textDecoration: "none", cursor: 'pointer' }}
-              className="nav-item text-center"
-            >
-              <a
-                className="nav-link learn-more-btn-logout"
-                style={{ fontSize: "4px" }}
-                aria-current="page"
-              >
-                Logout
-              </a>
-            </div>
-          </div>
+          </li>
+          <li className="nav-item">
+            <Link to="/incident" className="nav-link text-white">
+              <i className="fa-regular fa-flag mx-2"></i> Incident Report
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link to="/closedreport" className="nav-link text-white">
+              <i className="fa-solid fa-folder-closed mx-2"></i> Closed Reports
+            </Link>
+          </li>
+        </ul>
+        <hr />
+        <div className="text-center">
+          <button onClick={handleLogout} className="btn btn-danger w-75">
+            Logout
+          </button>
         </div>
-      </section>
+      </aside>
 
-      <section className="abc dfe" style={{ marginTop: '5%' }}>
-        <nav class="navt bg-white">
-          <Link to='/' class="nav-linkt">
-            <i class="fa-solid fa-house"></i>
-            <span class="nav-text"></span>
-          </Link>
-
-          <Link to='/emerganceAlert' class="nav-linkt">
-            <i class="fa-solid fa-tower-broadcast"></i>
-            <span class="nav-text"></span>
-          </Link>
-
-          <Link to='/incident' class="nav-linkt">
-            <i class="fa-regular fa-flag"></i>
-            <span class="nav-text"></span>
-          </Link>
-
-          <Link to='closedreport' class="nav-linkt">
-            <i class="fa-solid fa-folder-closed"></i>
-            <span class="nav-text"></span>
-          </Link>
-
-          <a class="nav-linkt">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            <span class="nav-text" onClick={handleSubmit}></span>
-          </a>
-        </nav>
-      </section>
+      {/* Mobile Sidebar */}
+      <nav className="sidebar-mobile bg-white d-flex justify-content-around p-2 fixed-bottom">
+        <Link to="/" className="nav-linkt text-center">
+          <i className="fa-solid fa-house"></i>
+          <span>Home</span>
+        </Link>
+        <Link to="/dashboard" className="nav-linkt text-center">
+          <i className="fa-solid fa-tower-broadcast"></i>
+          <span>Emergency</span>
+        </Link>
+        <Link to="/incident" className="nav-linkt text-center">
+          <i className="fa-regular fa-flag"></i>
+          <span>Incident</span>
+        </Link>
+        <Link to="/closedreport" className="nav-linkt text-center">
+          <i className="fa-solid fa-folder-closed"></i>
+          <span>Closed</span>
+        </Link>
+        <button onClick={handleLogout} className="nav-linkt text-center btn-logout">
+          <i className="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </nav>
     </div>
   );
 };

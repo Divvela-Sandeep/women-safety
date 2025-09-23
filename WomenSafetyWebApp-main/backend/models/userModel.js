@@ -9,6 +9,7 @@ const UserSchema = mongoose.Schema(
     email: {
       type: String,
       unique: [true, "This email is already in use"],
+      required: true
     },
     profile: {
       type: String,
@@ -19,6 +20,7 @@ const UserSchema = mongoose.Schema(
     },
     password: {
       type: String,
+      required: true
     },
     gender: {
       type: String,
@@ -36,15 +38,13 @@ const UserSchema = mongoose.Schema(
       type: String,
     },
     emergencyNo: {
-      type: Number,
-
+      type: String,
     },
     emergencyMail: {
       type: String,
-     
     },
     pinCode: {
-      type: Number,
+      type: String,
     },
     address: {
       type: String,
@@ -54,18 +54,18 @@ const UserSchema = mongoose.Schema(
       enum: [0, 1],
       default: 0,
     },
-    extraphone1:{
-      type: String
+    extraPhone1: {
+      type: String,
     },
-    extraphone2:{
-      type: String
+    extraPhone2: {
+      type: String,
     },
-    extraEmail1:{
-      type: String
+    extraEmail1: {
+      type: String,
     },
-    extraEmail2:{
-      type: String
-    }
+    extraEmail2: {
+      type: String,
+    },
   },
   { timestamps: true }
 );
